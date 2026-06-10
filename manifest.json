@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Contact Extractor",
+  "version": "1.0",
+  "description": "Extracts contacts from WhatsApp Web and downloads them as CSV.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://web.whatsapp.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

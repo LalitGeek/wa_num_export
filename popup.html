@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 350px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+      color: #075E54;
+      text-align: center;
+    }
+    .main-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #25d366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .main-btn:hover {
+      background-color: #128c7e;
+    }
+    #status {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 10px;
+      min-height: 1.2em;
+    }
+    
+    /* List container styles */
+    #selectionArea {
+      display: none;
+      background: white;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .list-header {
+      display: flex;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    #contactList {
+      max-height: 250px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f9f9f9;
+      font-size: 13px;
+    }
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+    .contact-info {
+      margin-left: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .contact-name {
+      display: block;
+      font-weight: 500;
+    }
+    .contact-num {
+      font-size: 11px;
+      color: #888;
+    }
+    input[type="checkbox"] {
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+    }
+    
+    .export-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #075E54;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    .info-footer {
+      font-size: 11px;
+      color: #999;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>WA Pro Extractor</h2>
+  
+  <button id="fetchBtn" class="main-btn">Load Contacts (Sync New Chat)</button>
+  
+  <div id="status">Ready to load your contacts.</div>
+
+  <div id="selectionArea">
+    <div class="list-header">
+      <input type="checkbox" id="selectAll">
+      <span style="margin-left: 10px;">Select All (Ctrl+A)</span>
+    </div>
+    <div id="contactList">
+      <!-- Contacts will be injected here -->
+    </div>
+    <button id="exportBtn" class="export-btn">Export Selected to CSV</button>
+  </div>
+  
+  <div class="info-footer">
+    Selections are preserved even while scrolling.
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
